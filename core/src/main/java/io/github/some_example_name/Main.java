@@ -3,12 +3,25 @@ package io.github.some_example_name;
 import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
+import com.badlogic.gdx.graphics.GL20;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. Listens to user input. */
 public class Main extends InputAdapter implements ApplicationListener {
+    public static gamestate GameState = gamestate.TITLE_SCREEN;
+    public Renderer renderer;
+    public Input input;
+    public Title title;
+    public Player player;
+    public Rounds rounds;
+    
     @Override
     public void create() {
-        Gdx.input.setInputProcessor(this);
+        title = new Title();
+        player = new Player();
+        rounds = new Rounds();
+        renderer = new Renderer(title, player, rounds);
+        input = new Input(renderer, title, player);
+        Gdx.input.setInputProcessor(input);
     }
 
     @Override
@@ -16,12 +29,32 @@ public class Main extends InputAdapter implements ApplicationListener {
         // If the window is minimized on a desktop (LWJGL3) platform, width and height are 0, which causes problems.
         // In that case, we don't resize anything, and wait for the window to be a normal size before updating.
         if(width <= 0 || height <= 0) return;
-
-        // Resize your screen here. The parameters represent the new window size.
+        renderer.resize_window(width, height);
     }
 
     @Override
     public void render() {
+        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        switch (GameState) {
+            case TITLE_SCREEN:
+                renderer.render_title();
+                break;
+            case OPTIONS:
+                renderer.render_options();
+                break;
+            case GAMEPLAY:
+                float delta = Gdx.graphics.getDeltaTime();
+                title.timer -= delta;
+                
+                player.update(delta);
+                renderer.render_background();
+                renderer.render_player();
+                renderer.render_timer();
+                break;
+            default:
+                break;
+        }
     }
 
     @Override
@@ -35,6 +68,8 @@ public class Main extends InputAdapter implements ApplicationListener {
     @Override
     public void dispose() {
     }
+
+    
 
     // Note: you can override methods from InputAdapter API to handle user's input.
 }
