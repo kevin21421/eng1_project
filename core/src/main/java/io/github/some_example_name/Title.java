@@ -12,6 +12,7 @@ public class Title {
     public void change_game_state() {
         switch(selected_option) {
             case 0:
+                timer = 300f;
                 Main.GameState = gamestate.GAMEPLAY;
                 return;
             case 1:

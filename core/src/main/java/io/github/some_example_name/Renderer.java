@@ -19,6 +19,7 @@ public class Renderer implements Disposable {
 
     private final Title title;
     private final Player player;
+    private final Inventory inventory;
     //private final Rounds rounds;
 
     private boolean FULL_SCREEN = false;
@@ -27,10 +28,11 @@ public class Renderer implements Disposable {
 
     public int options_selection = 0;
     
-    public Renderer(Title title, Player player, Rounds rounds) {
+    public Renderer(Title title, Player player, Rounds rounds, Inventory inventory) {
         this.title = title;
         this.player = player;
         //this.rounds = rounds;
+        this.inventory = inventory;
         batch = new SpriteBatch();
         font = new BitmapFont(); // Uses LibGDX's default built-in font
 
@@ -56,6 +58,97 @@ public class Renderer implements Disposable {
         background = new Texture("assets/back.png");
     }
 
+
+    public void render_inventory() {
+        batch.setProjectionMatrix(camera_ui.combined);
+
+        float screenWidth = Gdx.graphics.getWidth();
+        float screenHeight = Gdx.graphics.getHeight();
+
+        float slotSize = 65;
+        float spacing = 10;
+
+        float x = screenWidth - slotSize - 20;
+
+        float totalHeight = (slotSize * 3) + (spacing * 2);
+        float startY = (screenHeight + totalHeight) / 2f;
+
+        batch.begin();
+
+        for (int i = 0; i < inventory.get_slot_count(); i++) {
+
+            float y = startY - slotSize - i * (slotSize + spacing);
+
+            font.setColor(Color.DARK_GRAY);
+            batch.draw(
+                inventory.inventory_space,
+                x,
+                y,
+                slotSize,
+                slotSize
+            );
+
+            // Slot number
+            font.setColor(Color.YELLOW);
+            font.draw(batch, String.valueOf(i + 1),
+                x + 5,
+                y + slotSize - 5
+            );
+
+            // Item information
+            if (i < inventory.get_items().size()) {
+                Inventory.Item_Stack item = inventory.get_items().get(i);
+
+                font.setColor(Color.WHITE);
+                switch (item.name) {
+                    case "Feed Potion":
+                        batch.draw(inventory.feed_potion, x + 20, y + 20, slotSize - 40, slotSize - 30);
+                        
+                        font.draw(batch, "x" + item.amount,
+                            x + slotSize - 40,
+                            y + 32
+                        );
+                        break;
+                    case "Speed Potion":
+                        batch.draw(inventory.speed_potion, x + 20, y + 20, slotSize - 40, slotSize - 30);
+                        
+                        font.draw(batch, "x" + item.amount,
+                            x + slotSize - 40,
+                            y + 32
+                        );
+                        break;
+                    default:
+                        font.draw(batch, item.name,
+                            x + 5,
+                            y + 30
+                        );
+
+                        font.draw(batch, "x" + item.amount,
+                            x + 5,
+                            y + 12
+                        );
+                }
+            }
+        }
+
+        font.setColor(Color.WHITE);
+
+        if (player.speed_potion_active) {
+            font.draw(batch, "Speed Potion left : " + player.speed_potion_timer,
+                            100, 130
+                        );
+        }
+
+        if (player.feed_potion_active) {
+            font.draw(batch, "Feed Potion left : " + player.feed_potion_timer,
+                            100, 100
+                        );
+        }
+
+        batch.end();
+    }
+
+
     public void render_timer() {
         batch.setProjectionMatrix(camera_ui.combined);
 
@@ -77,6 +170,24 @@ public class Renderer implements Disposable {
         batch.end();
     }
 
+    public void render_debug() {
+        batch.setProjectionMatrix(camera_ui.combined);
+
+        GlyphLayout pos = new GlyphLayout();
+        String position = "X : " + player.x + "\n" +
+        "Y : " + player.y;
+
+        pos.setText(font, position);
+
+        float x = 10;
+        float y = Gdx.graphics.getHeight() - 30;
+
+        batch.begin();
+        font.setColor(Color.WHITE);
+        font.draw(batch, pos, x, y);
+        batch.end();
+    }
+
     public void render_background() {
         batch.setProjectionMatrix(camera_game.combined);
 
@@ -86,8 +197,7 @@ public class Renderer implements Disposable {
             background,
             100,
             100,
-            background.getWidth(),
-            background.getHeight()
+            2000, 2000
         );
 
         batch.end();
@@ -102,6 +212,15 @@ public class Renderer implements Disposable {
 
         batch.begin();
 
+        if (player.feed_potion_active) {
+            batch.draw(
+            player.get_feed_potion_frame(),
+            player.x,
+            player.y,
+            200,
+            200);
+        };
+
         batch.draw(
             player.getCurrentFrame(),
             player.x,
@@ -109,6 +228,8 @@ public class Renderer implements Disposable {
             player.width,
             player.height
         );
+
+        
 
         batch.end();
     }

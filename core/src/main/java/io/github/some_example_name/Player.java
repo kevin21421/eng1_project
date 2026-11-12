@@ -13,9 +13,17 @@ public class Player {
     private boolean moving = false;
     public boolean running = false;
 
+    private final Inventory inventory;
+    public float speed_potion_timer = 0f;
+    public boolean speed_potion_active = false;
+    public boolean feed_potion_active = false;
+    public float feed_potion_timer = 0f;
+    
     private Texture texture_idle;
     private Texture texture_walk;
     private Texture texture_run;
+
+    private Texture texture_flare;
 
     private float velocity_x = 0;
     private float velocity_y = 0;
@@ -30,15 +38,46 @@ public class Player {
     private Animation<TextureRegion>[] animation_walk;
     private Animation<TextureRegion>[] animation_run;
 
-    public Player() {
-        initialise_textures();
+    private Animation<TextureRegion>[] animation_flare_effect;
+
+    public Player(Inventory inventory) {
+        this.inventory = inventory;
+        initialise_textures("player");
     }
 
+    public void use_item(int item_pos) {
+        if (item_pos < 0 || item_pos >= inventory.get_items().size()) {
+            return;
+        }
+
+        Inventory.Item_Stack item = inventory.get_items().get(item_pos);
+        
+        switch (item.name) {
+            case "Speed Potion":
+                if (inventory.remove_item("Speed Potion", 1)) {
+                    
+                    speed_potion_active = true;
+                    speed_potion_timer = 30f;
+                }
+                break;
+
+            case "Feed Potion":
+                if (inventory.remove_item("Feed Potion", 1)) {
+                    feed_potion_active = true;
+                    feed_potion_timer = 30f;
+                }
+                break;
+        }
+    }
+
+
     @SuppressWarnings("unchecked") // not needed
-    public void initialise_textures() {
-        texture_idle = new Texture("assets/player/standard/idle.png");
-        texture_walk = new Texture("assets/player/standard/walk.png");
-        texture_run = new Texture("assets/player/standard/run.png");
+    public void initialise_textures(String player_location) {
+        texture_idle = new Texture("assets/" + player_location + "/standard/idle.png");
+        texture_walk = new Texture("assets/" + player_location + "/standard/walk.png");
+        texture_run = new Texture("assets/" + player_location + "/standard/run.png");
+
+        texture_flare = new Texture("assets/flare.png");
 
         animation_idle = new Animation[4];
         animation_walk = new Animation[4];
@@ -47,6 +86,8 @@ public class Player {
         animation_idle = initialise_animations(texture_idle, 2, 4, 0.5f);
         animation_walk = initialise_animations(texture_walk, 8, 4, 0.12f);
         animation_run = initialise_animations(texture_run, 8, 4, 0.08f);
+
+        animation_flare_effect = initialise_animations(texture_flare, 32, 1, 0.1f);
     }
 
 
@@ -90,12 +131,35 @@ public class Player {
     public void update(float delta) {
         state_delta += delta;
 
+        if (speed_potion_active) {
+            speed_potion_timer -= delta;
+
+            if (speed_potion_timer <= 0) {
+                speed_potion_active = false;
+                speed_potion_timer = 0;
+            }
+        }
+
+        if (feed_potion_active) {
+            feed_potion_timer -= delta;
+
+            if (feed_potion_timer <= 0) {
+                feed_potion_active = false;
+                feed_potion_timer = 0;
+            }
+        }
+
         if (running) {
             acceleration = 4000f;
             speed_max = 500f;
         } else {
             acceleration = 2000f;
             speed_max = 250f;
+        }
+
+        if (speed_potion_active) {
+            acceleration *= 2;
+            speed_max *= 2;
         }
 
         if (up) {
@@ -179,5 +243,8 @@ public class Player {
         }
 
         return animation_walk[direction].getKeyFrame(state_delta);
+    }
+    public TextureRegion get_feed_potion_frame() {
+        return animation_flare_effect[0].getKeyFrame(state_delta);
     }
 }

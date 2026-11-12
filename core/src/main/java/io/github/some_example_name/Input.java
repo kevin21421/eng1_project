@@ -2,17 +2,75 @@ package io.github.some_example_name;
 
 import com.badlogic.gdx.Input.Keys;
 
+import java.security.Key;
+
 import com.badlogic.gdx.InputAdapter;
 
+
+
 public class Input extends InputAdapter {
+
     private final Renderer renderer;
     private final Title title;
     private final Player player;
+    private final Inventory inventory;
 
-    public Input(Renderer renderer, Title title, Player player) {
+    private final int[] hidden_event_sequence = {
+        Keys.UP,
+        Keys.UP,
+        Keys.DOWN,
+        Keys.DOWN,
+        Keys.LEFT,
+        Keys.RIGHT,
+        Keys.LEFT,
+        Keys.RIGHT,
+        Keys.B,
+        Keys.A
+    };
+
+    private final int[] small_event_sequence = {
+        Keys.S,
+        Keys.M,
+        Keys.A,
+        Keys.L,
+        Keys.L
+    };
+
+    private int hidden_event_sequence_progress = 0;
+    private int small_event_sequence_progress = 0;
+
+    public Input(Renderer renderer, Title title, Player player, Inventory inventory) {
         this.renderer = renderer;
         this.title = title;
         this.player = player;
+        this.inventory = inventory;
+    }
+
+    private void check_hidden_event_sequence_progress(int keycode) {
+        if (keycode == hidden_event_sequence[hidden_event_sequence_progress]) {
+            hidden_event_sequence_progress++;
+
+            if (hidden_event_sequence_progress == hidden_event_sequence.length) {
+                hidden_event_sequence_progress = 0;
+                player.initialise_textures("player_glasses");
+            }
+        } else {
+            hidden_event_sequence_progress = (keycode == hidden_event_sequence[0]) ? 1 : 0;
+        }
+    }
+
+    private void check_small_event_sequence_progress(int keycode) {
+        if (keycode == small_event_sequence[small_event_sequence_progress]) {
+            small_event_sequence_progress++;
+
+            if (small_event_sequence_progress == small_event_sequence.length) {
+                small_event_sequence_progress = 0;
+                player.width = 64;
+                player.height = 64;
+            }
+        } else {
+            small_event_sequence_progress = (keycode == small_event_sequence[0]) ? 1 : 0;
+        }
     }
 
     @Override
@@ -35,6 +93,9 @@ public class Input extends InputAdapter {
                     case Keys.SHIFT_LEFT:
                         player.running = false;
                         break;
+                    case Keys.TAB:
+                        Main.debug = false;
+                        break;
                 }
                 return true;
             default:
@@ -44,6 +105,8 @@ public class Input extends InputAdapter {
 
     @Override
     public boolean keyDown(int keycode) {
+        check_hidden_event_sequence_progress(keycode);
+        check_small_event_sequence_progress(keycode);
         switch (Main.GameState) {
             case TITLE_SCREEN:
                 switch(keycode) {
@@ -75,6 +138,24 @@ public class Input extends InputAdapter {
                         break;
                     case Keys.SHIFT_LEFT:
                         player.running = true;
+                        break;
+                    case Keys.TAB:
+                        Main.debug = true;
+                        break;
+                    case Keys.I:
+                        inventory.add_item("Feed Potion", 1);
+                        break;
+                    case Keys.J:
+                        inventory.add_item("Speed Potion", 1);
+                        break;
+                    case Keys.NUM_1:
+                        player.use_item(0);
+                        break;
+                    case Keys.NUM_2:
+                        player.use_item(1);
+                        break;
+                    case Keys.NUM_3:
+                        player.use_item(2);
                         break;
                     case Keys.ESCAPE:
                         Main.GameState = gamestate.TITLE_SCREEN;

@@ -13,14 +13,17 @@ public class Main extends InputAdapter implements ApplicationListener {
     public Title title;
     public Player player;
     public Rounds rounds;
+    public Inventory inventory;
+    public static boolean debug = true;
     
     @Override
     public void create() {
         title = new Title();
-        player = new Player();
+        inventory = new Inventory();
+        player = new Player(inventory);
         rounds = new Rounds();
-        renderer = new Renderer(title, player, rounds);
-        input = new Input(renderer, title, player);
+        renderer = new Renderer(title, player, rounds, inventory);
+        input = new Input(renderer, title, player, inventory);
         Gdx.input.setInputProcessor(input);
     }
 
@@ -51,6 +54,10 @@ public class Main extends InputAdapter implements ApplicationListener {
                 renderer.render_background();
                 renderer.render_player();
                 renderer.render_timer();
+                if (debug)  {
+                    renderer.render_debug();
+                };
+                renderer.render_inventory();
                 break;
             default:
                 break;
