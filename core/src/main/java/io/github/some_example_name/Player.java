@@ -4,6 +4,8 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
+
+//Henry
 public class Player {
     public int x = 100;
     public int y = 100;
@@ -44,7 +46,7 @@ public class Player {
         this.inventory = inventory;
         initialise_textures("player");
     }
-
+    //Qian
     public void use_item(int item_pos) {
         if (item_pos < 0 || item_pos >= inventory.get_items().size()) {
             return;
@@ -127,7 +129,7 @@ public class Player {
 
         return animations;
     }
-
+    //Henry
     public void update(float delta) {
         state_delta += delta;
 
@@ -209,7 +211,7 @@ public class Player {
 
     private boolean up, down, left, right;
 
-    // Input functions
+    // Input functions : Qian
     public void move_up() { up = true; }
     public void move_down() { down = true; }
     public void move_left() { left = true; }
@@ -244,6 +246,7 @@ public class Player {
 
         return animation_walk[direction].getKeyFrame(state_delta);
     }
+    //Kevin
     public TextureRegion get_feed_potion_frame() {
         return animation_flare_effect[0].getKeyFrame(state_delta);
     }

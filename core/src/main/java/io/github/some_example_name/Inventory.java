@@ -7,6 +7,7 @@ import java.util.List;
 
 import com.badlogic.gdx.graphics.Texture;
 
+//Youcef
 public class Inventory {
 
     private static final int MAX_SLOTS = 3;
@@ -55,7 +56,7 @@ public class Inventory {
 
         return amount == 0;
     }
-
+    //Qian
     public boolean remove_item(String name, int amount) {
         if (name == null || amount <= 0 || get_item_count(name) < amount) {
             return false;
@@ -93,27 +94,27 @@ public class Inventory {
 
         return count;
     }
-
+    //Saeed
     public List<Item_Stack> get_items() {
         return Collections.unmodifiableList(items);
     }
-
+    //Qian
     public int get_slot_count() {
         return MAX_SLOTS;
     }
-
+    //Qian
     public boolean is_open() {
         return open;
     }
-
+    //Qian
     public void toggle() {
         open = !open;
     }
-
+    //Qian
     public void close() {
         open = false;
     }
-
+    //Yimou
     public static class Item_Stack {
         public final String name;
         public int amount;

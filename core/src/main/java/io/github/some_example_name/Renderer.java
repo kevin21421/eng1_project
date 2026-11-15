@@ -8,7 +8,7 @@ import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-
+//Kevin
 public class Renderer implements Disposable {
     private final SpriteBatch batch;
     private final BitmapFont font;
@@ -27,7 +27,7 @@ public class Renderer implements Disposable {
     
 
     public int options_selection = 0;
-    
+    //Yimou
     public Renderer(Title title, Player player, Rounds rounds, Inventory inventory) {
         this.title = title;
         this.player = player;
@@ -58,7 +58,7 @@ public class Renderer implements Disposable {
         background = new Texture("assets/back.png");
     }
 
-
+    //Qian
     public void render_inventory() {
         batch.setProjectionMatrix(camera_ui.combined);
 
@@ -88,14 +88,14 @@ public class Renderer implements Disposable {
                 slotSize
             );
 
-            // Slot number
+            //Slot number
             font.setColor(Color.YELLOW);
             font.draw(batch, String.valueOf(i + 1),
                 x + 5,
                 y + slotSize - 5
             );
 
-            // Item information
+            //item information
             if (i < inventory.get_items().size()) {
                 Inventory.Item_Stack item = inventory.get_items().get(i);
 
@@ -134,21 +134,21 @@ public class Renderer implements Disposable {
         font.setColor(Color.WHITE);
 
         if (player.speed_potion_active) {
-            font.draw(batch, "Speed Potion left : " + player.speed_potion_timer,
-                            100, 130
-                        );
+            int time = (int) player.speed_potion_timer;
+            font.draw(batch, String.format("Speed Potion left: %02d:%02d",
+                    time / 60, time % 60), 100, 130);
         }
 
         if (player.feed_potion_active) {
-            font.draw(batch, "Feed Potion left : " + player.feed_potion_timer,
-                            100, 100
-                        );
+            int time = (int) player.feed_potion_timer;
+            font.draw(batch, String.format("Feed Potion left: %02d:%02d",
+                    time / 60, time % 60), 100, 100);
         }
 
-        batch.end();
-    }
+                batch.end();
+}
 
-
+    //Batuhan
     public void render_timer() {
         batch.setProjectionMatrix(camera_ui.combined);
 
@@ -169,7 +169,7 @@ public class Renderer implements Disposable {
         font.draw(batch, layout, x, y);
         batch.end();
     }
-
+    //Kevin
     public void render_debug() {
         batch.setProjectionMatrix(camera_ui.combined);
 
@@ -187,7 +187,7 @@ public class Renderer implements Disposable {
         font.draw(batch, pos, x, y);
         batch.end();
     }
-
+    //Batuhan
     public void render_background() {
         batch.setProjectionMatrix(camera_game.combined);
 
@@ -203,7 +203,7 @@ public class Renderer implements Disposable {
         batch.end();
     }
 
-
+    //Kevin
     public void render_player() {
         camera_game.position.set(player.x + player.width / 2, player.y + player.height / 2, 0);
         camera_game.update();
@@ -212,14 +212,7 @@ public class Renderer implements Disposable {
 
         batch.begin();
 
-        if (player.feed_potion_active) {
-            batch.draw(
-            player.get_feed_potion_frame(),
-            player.x,
-            player.y,
-            200,
-            200);
-        };
+        //Feed potion frame should be rendered here, needs quick fix to texture before being rendered. - Kevin
 
         batch.draw(
             player.getCurrentFrame(),
@@ -261,7 +254,7 @@ public class Renderer implements Disposable {
 
         batch.end();
     }
-
+    //Kevin
     public void resize_window(int width, int height) {
         camera_ui.setToOrtho(false, width, height);
         camera_ui.update();
@@ -279,7 +272,7 @@ public class Renderer implements Disposable {
         Gdx.graphics.setVSync(VSYNC);
         System.out.println("V-Sync: " + VSYNC);
     }
-
+    //Qian
     public void toggle_fullscreen() {
         FULL_SCREEN = !FULL_SCREEN;
 
@@ -294,7 +287,7 @@ public class Renderer implements Disposable {
         resize_window(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         System.out.println("Fullscreen: " + FULL_SCREEN);
     }
-
+    //Batuhan
     public void render_options() {
         batch.begin();
 

@@ -1,10 +1,10 @@
 package io.github.some_example_name;
-
+    //Qian
 public class Title {
     public int selected_option = 0; // 0 for Play Game, 1 for Options
 
     public float timer = 300f;
-
+    //Henry
     public void switch_selected_option() {
         this.selected_option = (selected_option + 1) % 2 ;
     }
