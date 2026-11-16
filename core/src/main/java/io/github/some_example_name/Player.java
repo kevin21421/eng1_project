@@ -15,6 +15,11 @@ public class Player {
     private boolean moving = false;
     public boolean running = false;
 
+    public int hidden_events = 0;
+
+    public boolean glasses_event = false;
+    public boolean small_event = false;
+
     private final Inventory inventory;
     private final Goose goose;
     public float speed_potion_timer = 0f;

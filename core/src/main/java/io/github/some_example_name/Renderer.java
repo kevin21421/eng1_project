@@ -145,8 +145,8 @@ public class Renderer implements Disposable {
             int time = (int) player.feed_potion_timer;
             font.draw(batch, String.format("Feed Potion left: %02d:%02d",
                     time / 60, time % 60), 100, 100);
-        }
-
+                    player.interact();}
+            
                 batch.end();
 }
 
@@ -155,11 +155,14 @@ public class Renderer implements Disposable {
         batch.setProjectionMatrix(camera_ui.combined);
 
         GlyphLayout layout = new GlyphLayout();
+
         String time = String.format(
             "%02d:%02d",
             (int) title.timer / 60,
             (int) title.timer % 60
         );
+
+        String hiddenEvents = "Hidden Events: " + player.hidden_events + "/2";
 
         layout.setText(font, time);
 
@@ -169,6 +172,12 @@ public class Renderer implements Disposable {
         batch.begin();
         font.setColor(Color.WHITE);
         font.draw(batch, layout, x, y);
+
+        layout.setText(font, hiddenEvents);
+        x = (Gdx.graphics.getWidth() - layout.width) / 2f;
+
+        font.draw(batch, layout, x, y - 30);
+
         batch.end();
     }
     //Kevin
@@ -279,6 +288,18 @@ public class Renderer implements Disposable {
             font.setColor(Color.WHITE);
             draw_centered("Options", Gdx.graphics.getHeight() * 0.35f);
         }
+
+        font.setColor(Color.WHITE);
+
+        String text = "Hidden event activators : \n1. Typing small into the keyboard\n 2. Typing the konami code\n(UP UP DOWN DOWN LEFT RIGHT LEFT RIGHT B A)\n";
+        GlyphLayout layout = new GlyphLayout();
+        layout.setText(font, text);
+
+
+        font.draw(batch, layout, 20, layout.height + 20);
+        font.getData().setScale(1f);
+
+        
 
         batch.end();
     }

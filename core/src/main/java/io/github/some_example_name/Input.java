@@ -53,6 +53,10 @@ public class Input extends InputAdapter {
             if (hidden_event_sequence_progress == hidden_event_sequence.length) {
                 hidden_event_sequence_progress = 0;
                 player.initialise_textures("player_glasses");
+                if (player.glasses_event == false) {
+                    player.glasses_event = true;
+                    player.hidden_events += 1;
+                }
             }
         } else {
             hidden_event_sequence_progress = (keycode == hidden_event_sequence[0]) ? 1 : 0;
@@ -65,6 +69,10 @@ public class Input extends InputAdapter {
 
             if (small_event_sequence_progress == small_event_sequence.length) {
                 small_event_sequence_progress = 0;
+                if (player.small_event == false) {
+                    player.small_event = true;
+                    player.hidden_events += 1;
+                }
                 player.width = 64;
                 player.height = 64;
             }
