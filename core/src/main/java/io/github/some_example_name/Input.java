@@ -140,6 +140,9 @@ public class Input extends InputAdapter {
                     case Keys.SHIFT_LEFT:
                         player.running = true;
                         break;
+                    case Keys.F:
+                        player.interact();
+                        break;
                     case Keys.TAB:
                         Main.debug = true;
                         break;

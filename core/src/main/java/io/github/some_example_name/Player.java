@@ -16,6 +16,7 @@ public class Player {
     public boolean running = false;
 
     private final Inventory inventory;
+    private final Goose goose;
     public float speed_potion_timer = 0f;
     public boolean speed_potion_active = false;
     public boolean feed_potion_active = false;
@@ -42,8 +43,9 @@ public class Player {
 
     private Animation<TextureRegion>[] animation_flare_effect;
 
-    public Player(Inventory inventory) {
+    public Player(Inventory inventory, Goose goose) {
         this.inventory = inventory;
+        this.goose = goose;
         initialise_textures("player");
     }
     //Qian
@@ -72,6 +74,14 @@ public class Player {
         }
     }
 
+    public void interact() {
+        float dx = goose.getX() - x;
+        float dy = goose.getY() - y;
+
+        if (Math.abs(dx) < 100 && Math.abs(dy) < 100) {
+            goose.turnOff();
+        }
+    }
 
     @SuppressWarnings("unchecked") // not needed
     public void initialise_textures(String player_location) {

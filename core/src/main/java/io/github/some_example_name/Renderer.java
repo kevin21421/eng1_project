@@ -20,6 +20,7 @@ public class Renderer implements Disposable {
     private final Title title;
     private final Player player;
     private final Inventory inventory;
+    private final Goose goose;
     //private final Rounds rounds;
 
     private boolean FULL_SCREEN = false;
@@ -28,10 +29,11 @@ public class Renderer implements Disposable {
 
     public int options_selection = 0;
     //Yimou
-    public Renderer(Title title, Player player, Rounds rounds, Inventory inventory) {
+    public Renderer(Title title, Player player, Rounds rounds, Inventory inventory, Goose goose) {
         this.title = title;
         this.player = player;
         //this.rounds = rounds;
+        this.goose = goose;
         this.inventory = inventory;
         batch = new SpriteBatch();
         font = new BitmapFont(); // Uses LibGDX's default built-in font
@@ -174,8 +176,18 @@ public class Renderer implements Disposable {
         batch.setProjectionMatrix(camera_ui.combined);
 
         GlyphLayout pos = new GlyphLayout();
-        String position = "X : " + player.x + "\n" +
-        "Y : " + player.y;
+
+        String position =
+            "X : " + player.x + "\n" +
+            "Y : " + player.y + "\n\n" +
+
+            "CONTROLS\n" +
+            "Movement : Arrow Keys\n" +
+            "Interact : F\n" +
+            "Give Item : I / J\n" +
+            "Use Item : 1 (Item Slot 1)\n" +
+            "Run : SHIFT\n" +
+            "Toggle Debug : TAB";
 
         pos.setText(font, position);
 
@@ -198,6 +210,22 @@ public class Renderer implements Disposable {
             100,
             100,
             2000, 2000
+        );
+
+        batch.end();
+    }
+    //Kevin
+    public void render_goose() {
+        if (!goose.isActive()) {
+            return;
+        }
+        batch.begin();
+
+        batch.draw(
+            goose.get_goose_texture(),
+            goose.getX(),
+            goose.getY(),
+            64,64
         );
 
         batch.end();

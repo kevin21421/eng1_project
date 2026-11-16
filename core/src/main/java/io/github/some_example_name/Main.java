@@ -16,16 +16,19 @@ public class Main extends InputAdapter implements ApplicationListener {
     public Player player;
     public Rounds rounds;
     public Inventory inventory;
+    public Goose goose;
     public static boolean debug = true;
     
     @Override
     public void create() {
         title = new Title();
         inventory = new Inventory();
-        player = new Player(inventory);
+        goose = new Goose(100, 100);
+        player = new Player(inventory, goose);
         rounds = new Rounds();
-        renderer = new Renderer(title, player, rounds, inventory);
+        renderer = new Renderer(title, player, rounds, inventory, goose);
         input = new Input(renderer, title, player, inventory);
+        
         Gdx.input.setInputProcessor(input);
     }
 
@@ -53,8 +56,11 @@ public class Main extends InputAdapter implements ApplicationListener {
                 title.timer -= delta;
                 
                 player.update(delta);
+                goose.update(delta, player.x, player.y);
+
                 renderer.render_background();
                 renderer.render_player();
+                renderer.render_goose();
                 renderer.render_timer();
                 if (debug)  {
                     renderer.render_debug();
